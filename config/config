@@ -1,0 +1,46 @@
+# Config file for textractor_steam.sh
+
+# Available proton versions
+declare -A proton_paths
+proton_paths["proton11"]="$HOME/.local/share/Steam/steamapps/common/Proton 11.0/proton"
+proton_paths["proton-exp"]="$HOME/.local/share/Steam/steamapps/common/Proton - Experimental/proton"
+# If you're using the flatpak version of Steam, the default path to the Steam
+# installation is "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/"
+
+# Available textractor versions
+declare -A textractor_paths
+textractor_paths["textractor64"]="/path/to/64bit/textractor"
+textractor_paths["textractor32"]="/path/to/32bit/textractor"
+
+# Default compatdata path
+compat_data_path="$HOME/.local/share/Steam/steamapps/compatdata"
+
+# Defaults
+proton=${proton_paths["proton11"]}
+textractor=${textractor_paths["textractor32"]}
+
+launch="false"
+delay=10
+
+# Game list
+declare -A game_list
+game_list["Narcissu"]="264380"
+game_list["When They Cry 1"]="310360"
+# You can define multiple names for a single id
+game_list["WTC1"]="310360"
+
+function id_overrides {
+    case "$1" in
+        "264380")
+            # No current command line overrides for the compat data path
+            compat_data_path=/mnt/gamedrive/SteamLibrary/compatdata
+            # Can override the textractor versions here
+            textractor=${textractor_paths["textractor64"]}
+            # If you *really* want to you can add the path here manually
+            proton="$HOME/.local/share/Steam/steamapps/common/Proton 10.0/proton"
+        ;;
+        *)
+        # No override defined
+        ;;
+    esac
+}
