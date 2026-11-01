@@ -1,11 +1,13 @@
 # Config file for textractor_steam.sh
 
+# For flatpak users you'll want uncomment this line and comment the one on line 5.
+#steam_path = "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/"
+steam_path = "$HOME/.local/share/Steam/steamapps/"
+
 # Available proton versions
 declare -A proton_paths
-proton_paths["proton11"]="$HOME/.local/share/Steam/steamapps/common/Proton 11.0/proton"
-proton_paths["proton-exp"]="$HOME/.local/share/Steam/steamapps/common/Proton - Experimental/proton"
-# If you're using the flatpak version of Steam, the default path to the Steam
-# installation is "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/"
+proton_paths["proton11"]="$steam_path/steamapps/common/Proton 11.0/proton"
+proton_paths["proton-exp"]="$steam_path/steamapps/common/Proton - Experimental/proton"
 
 # Available textractor versions
 declare -A textractor_paths
@@ -13,12 +15,16 @@ textractor_paths["textractor64"]="/path/to/64bit/textractor"
 textractor_paths["textractor32"]="/path/to/32bit/textractor"
 
 # Default compatdata path
-compat_data_path="$HOME/.local/share/Steam/steamapps/compatdata"
+# If you have your games in a different location from the default
+# you'll need to change this.
+compat_data_path="$steam_path/steamapps/compatdata"
 
 # Defaults
 proton=${proton_paths["proton11"]}
 textractor=${textractor_paths["textractor32"]}
 
+# Change "false" to "true" on the line below to make the script
+# launch the game for you.
 launch="false"
 delay=10
 
@@ -32,11 +38,15 @@ game_list["WTC1"]="310360"
 function id_overrides {
     case "$1" in
         "264380")
-            # No current command line overrides for the compat data path
+            # No current command line overrides for the compat data path,
+            # so you need to do it here.
             compat_data_path=/mnt/gamedrive/SteamLibrary/compatdata
             # Can override the textractor versions here
+            # Note that this is just for reference, as Narcissu 1st & 2nd
+            # is a 32-bit game.
             textractor=${textractor_paths["textractor64"]}
-            # If you *really* want to you can add the path here manually
+            # If you *really* want to you can add the path for the
+            # proton/textractor in use manually.
             proton="$HOME/.local/share/Steam/steamapps/common/Proton 10.0/proton"
         ;;
         *)
