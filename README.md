@@ -1,3 +1,32 @@
-This is a simple bash script to allow for the easy hooking of Windows games running via Steam Proton with [Textractor](https://github.com/Artikash/Textractor) on Linux. You **will** need to edit the path for the location of your textractor, under the variable `textractor`, and depending on how you've installed your games the location of the compat data path. But once that's done, just run the script with `./textractor_steam.sh %id %delay`, where `%id` is the Steam appid of the game, or a custom name you've supplied as an override, and `%delay` is how long the script waits before starting Textractor after launching the game (can be blank, in which case the default is 20 seconds). The script automatically launches the game, but if you've already started the game manually don't worry about it.
+# Textractor for Steam on Linux
 
-Two free visual novels ([Narcissu 1st & 2nd](https://store.steampowered.com/app/264380/Narcissu_1st__2nd/) and [Higurashi When They Cry Hou - Ch.1 Onikakushi](https://store.steampowered.com/app/310360/Higurashi_When_They_Cry_Hou__Ch1_Onikakushi/)) have custom overrides included in the script as a way to demostrate the format.
+Easily launch [Textractor](https://github.com/Artikash/Textractor) (or something equivalent, like [LunaTL](https://github.com/HIllya51/LunaTranslator)) for Windows games on Steam on GNU/Linux.
+
+## Requirements
+
+* Steam
+* A Bash interpreter
+* util-linux (For getopt)
+
+## Installation
+
+### Manual
+At this time only manual installation is supported
+1. Download the [textractor_steam.sh](./textractor_steam.sh) script somewhere safe.
+2. Mark the script as executable, either through your DE of choice or running `chmod +x textractor_steam.sh` on the command line
+3. Download the [configuration file](./config/config) to ~/.config/textractor_steam/config (or wherever you have XDG_CONFIG_HOME set to)
+4. Adjust the configuration file to suit your needs (adding additional Proton versions, textractor paths, more predefined games etc.). While I've tried to make most of the file usable straight out of the box, you will likely need to make some adjustments.
+
+## How to use
+### Examples
+1. `./textractor_steam.sh 264380` Launch the script in the prefix of [Narcissu 1st & 2nd](https://store.steampowered.com/app/264380/Narcissu_1st__2nd/)
+
+2. `./textractor_steam.sh Narcissu` Launch the script in the prefix of whatever `Narcissu` is defined as (with the default configuration file, it is the same as 1).
+
+3. `./textractor_steam.sh Narcissu -p proton-exp` Same as the above, but overriding the proton version with a predefined version named "proton-exp".
+
+4. `./textractor_steam.sh Narcissu --textractor /path/to/other/textractor` Same as the above, but overriding the textractor version with a file path.
+
+5. `./textractor_steam.sh 310360 -l` Launch [Higurashi When They Cry Hou - Ch.1 Onikakushi](https://store.steampowered.com/app/310360/Higurashi_When_They_Cry_Hou__Ch1_Onikakushi/), then wait some time (default 10 seconds), and launch Textractor in the prefix for the game
+
+6. `./textractor_steam.sh --help` List all options
