@@ -83,7 +83,7 @@ get_config_dir
 
 source "$CFG_FILE"
 
-OPTS=`getopt -o hVlsd:p:t: --long help,version,launch,skip-launch,delay:,proton:,textractor:,list: -n 'textractor_steam' -- "$@"`
+OPTS=`getopt -o hVlsd:p:t: --long help,version,launch,skip-launch,delay:,proton:,texthooker:,list: -n 'textractor_steam' -- "$@"`
 
 if [ $? -ne 0 ]; then
     echo "Failed parsing options." >&2
@@ -165,7 +165,7 @@ id_overrides $appid
 if [ "$launch" = true ]; then
     echo "Launching game"
     steam -applaunch $appid
-    echo "Waiting $delay seconds before launching Textractor"
+    echo "Waiting $delay seconds before launching texthooker"
     sleep $delay
 fi
 
