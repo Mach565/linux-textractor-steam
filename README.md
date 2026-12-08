@@ -1,11 +1,12 @@
-# Textractor for Steam on Linux
+# Texthookers for Steam on Linux
 
-Easily launch [Textractor](https://github.com/Artikash/Textractor) (or something equivalent, like [LunaTL](https://github.com/HIllya51/LunaTranslator)) for Windows games on Steam on GNU/Linux.
+Easily launch a Windows texthooker (such as [Textractor](https://github.com/Artikash/Textractor) or [LunaTL](https://github.com/HIllya51/LunaTranslator)) for Windows games on Steam on GNU/Linux.
 
 ## Requirements
 
 * Steam
 * A Bash interpreter
+* A texthooker of your choice
 * util-linux (For getopt)
 
 ## Installation
@@ -25,7 +26,7 @@ At this time only manual installation is supported
 
 3. `./textractor_steam.sh Narcissu -p proton-exp` Same as the above, but overriding the proton version with a predefined version named "proton-exp".
 
-4. `./textractor_steam.sh Narcissu --textractor /path/to/other/textractor` Same as the above, but overriding the textractor version with a file path.
+4. `./textractor_steam.sh Narcissu --texthooker /path/to/other/texthooker` Same as the above, but overriding the texthooker with a file path.
 
 5. `./textractor_steam.sh 310360 -l` Launch [Higurashi When They Cry Hou - Ch.1 Onikakushi](https://store.steampowered.com/app/310360/Higurashi_When_They_Cry_Hou__Ch1_Onikakushi/), then wait some time (default 10 seconds), and launch Textractor in the prefix for the game
 
