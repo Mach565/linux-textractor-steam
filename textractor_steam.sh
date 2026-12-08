@@ -2,7 +2,7 @@
 # TODO:
 # Add completions
 
-version="2.0"
+version="2.1"
 
 # Unfortunately cannot have both set -u and proton/textractor overrides via
 # path, or using an game's id directly, due to it causing the script to fail
@@ -38,8 +38,8 @@ Options:
     -s, --skip-launch                       Launch Textractor without attempting to launch the game (default)
     -d, --delay <sec>                       Delay Textractor by that number of seconds after launching the game
     -p, --proton <name|path>                Override  version with either the path or a predefined name
-    -t, --textractor <name|path>            Override Textractor with either the path or a predefined name
-    --list <games|protons|textractors>      List all defined games, Textractor versions, or Proton versions"
+    -t, --texthooker <name|path>            Override texthooker with either the path or a predefined name
+    --list <games|protons|texthookers>      List all defined games, texthookers, or Proton versions"
 
 function print_help {
     echo "$usage"
@@ -57,7 +57,7 @@ function list {
         do
             echo "$i"
         done
-    elif [ "$1" = "textractors" ]; then
+    elif [ "$1" = "texthookers" ]; then
         for i in "${!textractor_paths[@]}"
         do
             echo "$i"
@@ -125,7 +125,7 @@ while true; do
             shift 2
             continue
             ;;
-        -t | --textractor)
+        -t | --texthooker)
             if [[ -z "${textractor_paths[$2]}" ]]; then
                 textractor=$2
             else
@@ -135,7 +135,7 @@ while true; do
             continue
             ;;
         --list)
-            if [ "$2" = "protons" -o "$2" = "textractors" -o "$2" = "games" ]; then
+            if [ "$2" = "protons" -o "$2" = "texthookers" -o "$2" = "games" ]; then
                 list $2
             else
                 echo "Invalid argument for list: $2"
